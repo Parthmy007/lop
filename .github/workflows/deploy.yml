@@ -1,23 +1,25 @@
 name : Deploy Application
 on : 
  push :
-  - main
+   branches:
+    - main
 
 jobs: 
- runs-on: ubuntu-server
- steps:
-  - name: checkout on main branch 
-    uses: actions/checkout@v4
-  
-  - name: ssh work
-    uses: appleboy/ssh-action@v1
-    with: 
-      host: ${{secrets.EC_2_HOST}}
-      username: ${{secrets.EC_2_USER}}
-      key: ${{secrets.EC_2_SSH}}
-      script: | 
-        cd /var/www/html
-  	    git pull origin main
-        
-  - name: Display message
-    run: echo "GitHub Actions workflow is running successfully!"
+ deploy:
+  runs-on: ubuntu-latest
+  steps:
+    - name: checkout on main branch 
+      uses: actions/checkout@v4
+    
+    - name: ssh work
+      uses: appleboy/ssh-action@v1
+      with: 
+        host: ${{secrets.EC_2_HOST}}
+        username: ${{secrets.EC_2_USER}}
+        key: ${{secrets.EC_2_SSH}}
+        script: | 
+          cd /var/www/html
+          git pull origin main
+
+    - name: Display message
+      run: echo "GitHub Actions workflow is running successfully!"
