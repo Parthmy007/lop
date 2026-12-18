@@ -15,9 +15,9 @@ jobs:
       host: ${{secrets.EC_2_HOST}}
       username: ${{secrets.EC_2_USER}}
       key: ${{secrets.EC_2_SSH}}
-      scripts: |  	
-  	    cd /var/www/html
+      script: | 
+        cd /var/www/html
   	    git pull origin main
-  
+        
   - name: Display message
     run: echo "GitHub Actions workflow is running successfully!"
