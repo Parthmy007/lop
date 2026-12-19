@@ -19,7 +19,7 @@ jobs:
         username: ${{secrets.EC_2_USER}}
         key: ${{secrets.EC_2_SSH}}
         script: | 
-          cd /var/www/html
+          cd /var/www/html/lop
           git pull origin main
 
     - name: Display message
